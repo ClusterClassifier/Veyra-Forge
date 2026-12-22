@@ -192,8 +192,6 @@ Grafana (InfluxDB SQL / FlightSQL Data Source)
     └─ Real-time multi-panel electrical & environmental dashboards
 ```
 
-![Grafana Telemetry Dashboard](images/grafana_telemetry.png)
-
 Complete Telegraf `json_v2` mappings, Podman/Docker container notes, InfluxDB 3 FlightSQL configuration, and Grafana SQL query templates are documented in [MQTT & Telemetry Pipeline](docs/mqtt_pipeline.md).
 
 ---
