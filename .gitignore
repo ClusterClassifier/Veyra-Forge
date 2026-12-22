@@ -1,0 +1,64 @@
+# ==============================================================================
+# Veyra Forge — .gitignore
+# ==============================================================================
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+npm-debug.log*
+yarn-error.log*
+
+# Secrets & local environment overrides
+.env
+.env.local
+.env.*.local
+
+# Runtime simulation artifacts (checkpoints, journals, logs)
+checkpoints/
+journals/
+logs/
+data/archives/*
+!data/archives/.gitkeep
+data/checkpoints/*
+!data/checkpoints/.gitkeep
+data/journals/*
+!data/journals/.gitkeep
+data/logs/*
+!data/logs/.gitkeep
+*.fhr
+*.jsonl
+*.log
+
+# Raw timestamped test outputs (curated results live in test_results/)
+documented_test_results_*/
+
+# Local staging / utility artifacts
+github/
+tree.txt
+veyra_forge_github_docs.zip
+prepare_github_repo.py
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

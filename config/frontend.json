@@ -1,0 +1,10 @@
+{
+  "poll_interval_ms": 500,
+  "chart_history_window": 600,
+  "theme": "dark-industrial",
+  "default_dashboard_layout": {
+    "show_topology_mini": true,
+    "show_event_feed": true,
+    "compact_tables": false
+  }
+}

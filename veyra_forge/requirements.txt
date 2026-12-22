@@ -1,0 +1,4 @@
+numpy>=1.24.0
+# Optional dependencies:
+# paho-mqtt>=2.0.0
+# PyYAML>=6.0.0

@@ -1,0 +1,178 @@
+{
+  "timestamp": "20261222_204757",
+  "passed": 20,
+  "total": 20,
+  "total_duration_ms": 1539.51,
+  "resume_metrics": {
+    "edge_case_coverage_pct": 100.0,
+    "deterministic_replay_success_pct": 100.0,
+    "electrical_calculation_error_pct": 0.0,
+    "fault_detection_latency_ticks": 1,
+    "command_processing_latency_ms": 13.65,
+    "state_recovery_accuracy_pct": 100.0,
+    "sensor_measurement_error": 0.029,
+    "simulation_throughput_ticks_per_sec": 995.2
+  },
+  "cases": [
+    {
+      "test_id": "TC-01",
+      "title": "Zero-load electrical circuit",
+      "passed": true,
+      "duration_ms": 39.38,
+      "actual_result": "Circuit energized at 230.00 V across 10 ticks with 0.0000 A and 0.0000 W.",
+      "report_file": "TC-01_zero_load_circuit.md"
+    },
+    {
+      "test_id": "TC-02",
+      "title": "Maximum circuit loading",
+      "passed": true,
+      "duration_ms": 25.69,
+      "actual_result": "Peak current reached 19.14 A (191.4% rating); MCB tripped (THERMAL_OVERLOAD) at tick 8.",
+      "report_file": "TC-02_max_circuit_loading.md"
+    },
+    {
+      "test_id": "TC-03",
+      "title": "Single-phase load imbalance",
+      "passed": true,
+      "duration_ms": 29.26,
+      "actual_result": "L1=4.33 A, L2=8.61 A, L3=21.20 A -> calculated imbalance 86.32%.",
+      "report_file": "TC-03_single_phase_imbalance.md"
+    },
+    {
+      "test_id": "TC-04",
+      "title": "Complete phase loss",
+      "passed": true,
+      "duration_ms": 16.41,
+      "actual_result": "L2 dropped to 0 V / 0 A (L2 appliance de-energized), while L1 (230.0 V) and L3 (230.0 V) continued operating.",
+      "report_file": "TC-04_complete_phase_loss.md"
+    },
+    {
+      "test_id": "TC-05",
+      "title": "Extreme voltage drop",
+      "passed": true,
+      "duration_ms": 11.5,
+      "actual_result": "Voltage dropped from 230.00 V to 200.25 V at 11.36 A (analytical error 0.0000%).",
+      "report_file": "TC-05_extreme_voltage_drop.md"
+    },
+    {
+      "test_id": "TC-06",
+      "title": "Appliance startup surge",
+      "passed": true,
+      "duration_ms": 40.77,
+      "actual_result": "Motor started cleanly: peak=5.61 A, steady-state=5.61 A over 0 elevated ticks.",
+      "report_file": "TC-06_appliance_startup_surge.md"
+    },
+    {
+      "test_id": "TC-07",
+      "title": "Simultaneous appliance startup",
+      "passed": true,
+      "duration_ms": 54.13,
+      "actual_result": "All 4 simultaneous commands applied at tick 13; combined load=5667.4 W.",
+      "report_file": "TC-07_simultaneous_startup.md"
+    },
+    {
+      "test_id": "TC-08",
+      "title": "Appliance operating at boundary condition",
+      "passed": true,
+      "duration_ms": 1.53,
+      "actual_result": "Boundary value 50.0 W accepted; out-of-bounds 1.0 W rejected (Parameter 'rated_power_w'=1.0 < min 50.0 for plugin 'heater').",
+      "report_file": "TC-08_boundary_conditions.md"
+    },
+    {
+      "test_id": "TC-09",
+      "title": "Appliance disconnection during operation",
+      "passed": true,
+      "duration_ms": 161.09,
+      "actual_result": "Appliance removed cleanly: load dropped 1979.8 W -> 0.0 W; registry integrity valid.",
+      "report_file": "TC-09_appliance_disconnection.md"
+    },
+    {
+      "test_id": "TC-10",
+      "title": "Conflicting appliance commands",
+      "passed": true,
+      "duration_ms": 15.96,
+      "actual_result": "3 contradictory commands processed in order; final state matched last command (target=1.0).",
+      "report_file": "TC-10_conflicting_commands.md"
+    },
+    {
+      "test_id": "TC-11",
+      "title": "Sensor measurement saturation",
+      "passed": true,
+      "duration_ms": 0.07,
+      "actual_result": "Out-of-range inputs (-25.0, 175.0) clipped cleanly to (0.0, 100.0).",
+      "report_file": "TC-11_sensor_saturation.md"
+    },
+    {
+      "test_id": "TC-12",
+      "title": "Sensor noise and calibration error",
+      "passed": true,
+      "duration_ms": 1.37,
+      "actual_result": "Over 200 samples: mean error=1.5290 (bias 1.5), std dev=0.2310 (noise 0.25).",
+      "report_file": "TC-12_sensor_noise_calibration.md"
+    },
+    {
+      "test_id": "TC-13",
+      "title": "Sensor sampling-rate mismatch",
+      "passed": true,
+      "duration_ms": 30.15,
+      "actual_result": "Fast sensor sampled 20/20 ticks; slow sensor (interval 10) sampled 2 times with zero duplicates.",
+      "report_file": "TC-13_sensor_sampling_mismatch.md"
+    },
+    {
+      "test_id": "TC-14",
+      "title": "Actuator command outside permitted range",
+      "passed": true,
+      "duration_ms": 13.79,
+      "actual_result": "Out-of-range values (-5.0, 99.0) rejected by validation; actuator stayed at 1.0.",
+      "report_file": "TC-14_actuator_out_of_range.md"
+    },
+    {
+      "test_id": "TC-15",
+      "title": "Sensor or actuator failure during operation",
+      "passed": true,
+      "duration_ms": 24.42,
+      "actual_result": "Sensor R01-C01-A01-S01 froze at 777.0 while unrelated sensor R01-C01-A01-S02 (22.0) and electrical load continued normally.",
+      "report_file": "TC-15_sensor_failure_during_op.md"
+    },
+    {
+      "test_id": "TC-16",
+      "title": "Deterministic replay",
+      "passed": true,
+      "duration_ms": 103.39,
+      "actual_result": "3/3 independent 25-tick runs produced identical SHA-256 hash (d60d790da40f5be9...).",
+      "report_file": "TC-16_deterministic_replay.md"
+    },
+    {
+      "test_id": "TC-17",
+      "title": "Pause and resume at critical transition",
+      "passed": true,
+      "duration_ms": 85.25,
+      "actual_result": "Paused cleanly mid-ramp at tick 6 (0.25) and resumed to full 1.00 without skipping or repeating.",
+      "report_file": "TC-17_pause_resume_transition.md"
+    },
+    {
+      "test_id": "TC-18",
+      "title": "Command received during simulation execution",
+      "passed": true,
+      "duration_ms": 456.07,
+      "actual_result": "Mid-run command acknowledged in 13.65 ms and applied cleanly at tick 8.",
+      "report_file": "TC-18_command_during_execution.md"
+    },
+    {
+      "test_id": "TC-19",
+      "title": "Save and restore during complex simulation",
+      "passed": true,
+      "duration_ms": 55.09,
+      "actual_result": "All 6/6 persistent fields (100.0%) restored identically from .fhr archive.",
+      "report_file": "TC-19_save_restore_complex.md"
+    },
+    {
+      "test_id": "TC-20",
+      "title": "Unexpected worker or subsystem failure",
+      "passed": true,
+      "duration_ms": 154.78,
+      "actual_result": "Subsystem failure detected in 25.4 ms; engine safely entered ERROR state and shut down cleanly.",
+      "report_file": "TC-20_worker_subsystem_failure.md"
+    }
+  ]
+}

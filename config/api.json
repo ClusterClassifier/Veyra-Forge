@@ -1,0 +1,18 @@
+{
+  "host": "127.0.0.1",
+  "port": 8000,
+  "cors_origins": ["http://localhost:5173", "http://127.0.0.1:5173"],
+  "serve_frontend": false,
+  "frontend_dist_dir": "frontend/dist",
+  "lan_auth_enabled": false,
+  "api_token": "change-me-on-lan",
+  "max_ws_clients": 50,
+  "ws_client_queue_size": 256,
+  "event_replay_buffer_size": 1000,
+  "telemetry_sample_interval_ms": 500,
+  "telemetry_history_max_points": 3600,
+  "command_rate_limit_per_sec": 20,
+  "command_timeout_s": 10.0,
+  "data_dir": "data",
+  "max_upload_mb": 100
+}

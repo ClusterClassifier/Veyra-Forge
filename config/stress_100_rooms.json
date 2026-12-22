@@ -1,0 +1,1831 @@
+{
+  "simulation": {
+    "simulation_id": "SIM-STRESS-25R",
+    "master_seed": 42,
+    "rng_algorithm": "MT19937",
+    "restart_state_policy": "PRESERVE_UNAFFECTED",
+    "max_protection_recalculations": 5,
+    "strict_persistence_mode": false
+  },
+  "clock": {
+    "tick_duration_ms": 500,
+    "speed_multiplier": 1.0,
+    "min_speed": 0.1,
+    "max_speed": 50.0,
+    "initial_tick": 0,
+    "initial_sim_time_ms": 0,
+    "max_catchup_ticks": 5
+  },
+  "scheduler": {
+    "electrical_solver_interval": 1,
+    "appliances_interval": 1,
+    "actuators_interval": 1,
+    "room_env_interval": 1,
+    "mqtt_publish_interval": 10,
+    "checkpoint_interval": 600
+  },
+  "electrical_network": {
+    "supply": {
+      "human_id": "SUP-01",
+      "phase_system": "SINGLE_PHASE",
+      "nominal_voltage_v": 230.0,
+      "nominal_frequency_hz": 50.0,
+      "phase_sequence": null,
+      "source_resistance_ohm": 0.0005,
+      "source_reactance_ohm": 0.0,
+      "min_operating_voltage_v": 195.0,
+      "max_operating_voltage_v": 253.0,
+      "max_supply_current_a": 20000.0
+    },
+    "solver": {
+      "max_iterations": 100,
+      "voltage_tolerance_v": 0.0001,
+      "damping_factor": 0.5
+    }
+  },
+  "infrastructure": {
+    "distribution_boards": [
+      {
+        "id": "DB01",
+        "name": "Main Stress-Test Distribution Board",
+        "parent_board_id": null,
+        "phase_config": "SINGLE_PHASE",
+        "feeder_resistance_ohm": 0.0005,
+        "feeder_reactance_ohm": 0.0
+      }
+    ],
+    "rooms": [
+      {
+        "id": "R01",
+        "name": "Test Room 1"
+      },
+      {
+        "id": "R02",
+        "name": "Test Room 2"
+      },
+      {
+        "id": "R03",
+        "name": "Test Room 3"
+      },
+      {
+        "id": "R04",
+        "name": "Test Room 4"
+      },
+      {
+        "id": "R05",
+        "name": "Test Room 5"
+      },
+      {
+        "id": "R06",
+        "name": "Test Room 6"
+      },
+      {
+        "id": "R07",
+        "name": "Test Room 7"
+      },
+      {
+        "id": "R08",
+        "name": "Test Room 8"
+      },
+      {
+        "id": "R09",
+        "name": "Test Room 9"
+      },
+      {
+        "id": "R10",
+        "name": "Test Room 10"
+      },
+      {
+        "id": "R11",
+        "name": "Test Room 11"
+      },
+      {
+        "id": "R12",
+        "name": "Test Room 12"
+      },
+      {
+        "id": "R13",
+        "name": "Test Room 13"
+      },
+      {
+        "id": "R14",
+        "name": "Test Room 14"
+      },
+      {
+        "id": "R15",
+        "name": "Test Room 15"
+      },
+      {
+        "id": "R16",
+        "name": "Test Room 16"
+      },
+      {
+        "id": "R17",
+        "name": "Test Room 17"
+      },
+      {
+        "id": "R18",
+        "name": "Test Room 18"
+      },
+      {
+        "id": "R19",
+        "name": "Test Room 19"
+      },
+      {
+        "id": "R20",
+        "name": "Test Room 20"
+      },
+      {
+        "id": "R21",
+        "name": "Test Room 21"
+      },
+      {
+        "id": "R22",
+        "name": "Test Room 22"
+      },
+      {
+        "id": "R23",
+        "name": "Test Room 23"
+      },
+      {
+        "id": "R24",
+        "name": "Test Room 24"
+      },
+      {
+        "id": "R25",
+        "name": "Test Room 25"
+      }
+    ],
+    "circuits": [
+      {
+        "id": "R01-C01",
+        "room_id": "R01",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R01-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R02-C01",
+        "room_id": "R02",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R02-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R03-C01",
+        "room_id": "R03",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R03-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R04-C01",
+        "room_id": "R04",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R04-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R05-C01",
+        "room_id": "R05",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R05-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R06-C01",
+        "room_id": "R06",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R06-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R07-C01",
+        "room_id": "R07",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R07-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R08-C01",
+        "room_id": "R08",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R08-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R09-C01",
+        "room_id": "R09",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R09-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R10-C01",
+        "room_id": "R10",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R10-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R11-C01",
+        "room_id": "R11",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R11-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R12-C01",
+        "room_id": "R12",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R12-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R13-C01",
+        "room_id": "R13",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R13-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R14-C01",
+        "room_id": "R14",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R14-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R15-C01",
+        "room_id": "R15",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R15-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R16-C01",
+        "room_id": "R16",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R16-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R17-C01",
+        "room_id": "R17",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R17-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R18-C01",
+        "room_id": "R18",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R18-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R19-C01",
+        "room_id": "R19",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R19-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R20-C01",
+        "room_id": "R20",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R20-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R21-C01",
+        "room_id": "R21",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R21-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R22-C01",
+        "room_id": "R22",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R22-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R23-C01",
+        "room_id": "R23",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R23-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R24-C01",
+        "room_id": "R24",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R24-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      },
+      {
+        "id": "R25-C01",
+        "room_id": "R25",
+        "distribution_board_id": "DB01",
+        "phase_config": "SINGLE_PHASE",
+        "cable_resistance_ohm": 0.08,
+        "cable_reactance_ohm": 0.0,
+        "mcb": {
+          "id": "MCB-R25-C01",
+          "rated_current_a": 63.0,
+          "poles": 1,
+          "curve_type": "TYPE_C",
+          "magnetic_trip_multiplier": 8.0,
+          "thermal_time_constant_s": 120.0,
+          "thermal_trip_threshold": 1.0,
+          "cooldown_reset_threshold": 0.5,
+          "auto_reset_enabled": false
+        }
+      }
+    ]
+  },
+  "environmental_models": {
+    "R01": {
+      "initial_temperature_c": 20.8,
+      "initial_humidity_pct": 45.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 55000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R02": {
+      "initial_temperature_c": 21.6,
+      "initial_humidity_pct": 50.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 60000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R03": {
+      "initial_temperature_c": 22.4,
+      "initial_humidity_pct": 55.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 65000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R04": {
+      "initial_temperature_c": 23.2,
+      "initial_humidity_pct": 60.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 50000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R05": {
+      "initial_temperature_c": 24.0,
+      "initial_humidity_pct": 40.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 55000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R06": {
+      "initial_temperature_c": 24.8,
+      "initial_humidity_pct": 45.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 60000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R07": {
+      "initial_temperature_c": 20.0,
+      "initial_humidity_pct": 50.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 65000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R08": {
+      "initial_temperature_c": 20.8,
+      "initial_humidity_pct": 55.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 50000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R09": {
+      "initial_temperature_c": 21.6,
+      "initial_humidity_pct": 60.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 55000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R10": {
+      "initial_temperature_c": 22.4,
+      "initial_humidity_pct": 40.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 60000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R11": {
+      "initial_temperature_c": 23.2,
+      "initial_humidity_pct": 45.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 65000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R12": {
+      "initial_temperature_c": 24.0,
+      "initial_humidity_pct": 50.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 50000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R13": {
+      "initial_temperature_c": 24.8,
+      "initial_humidity_pct": 55.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 55000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R14": {
+      "initial_temperature_c": 20.0,
+      "initial_humidity_pct": 60.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 60000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R15": {
+      "initial_temperature_c": 20.8,
+      "initial_humidity_pct": 40.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 65000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R16": {
+      "initial_temperature_c": 21.6,
+      "initial_humidity_pct": 45.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 50000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R17": {
+      "initial_temperature_c": 22.4,
+      "initial_humidity_pct": 50.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 55000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R18": {
+      "initial_temperature_c": 23.2,
+      "initial_humidity_pct": 55.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 60000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R19": {
+      "initial_temperature_c": 24.0,
+      "initial_humidity_pct": 60.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 65000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R20": {
+      "initial_temperature_c": 24.8,
+      "initial_humidity_pct": 40.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 50000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R21": {
+      "initial_temperature_c": 20.0,
+      "initial_humidity_pct": 45.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 55000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R22": {
+      "initial_temperature_c": 20.8,
+      "initial_humidity_pct": 50.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 60000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R23": {
+      "initial_temperature_c": 21.6,
+      "initial_humidity_pct": 55.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 65000.0,
+      "thermal_conductance_w_per_k": 35.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R24": {
+      "initial_temperature_c": 22.4,
+      "initial_humidity_pct": 60.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 50000.0,
+      "thermal_conductance_w_per_k": 25.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    },
+    "R25": {
+      "initial_temperature_c": 23.2,
+      "initial_humidity_pct": 40.0,
+      "ambient_temperature_c": 20.0,
+      "thermal_capacity_j_per_k": 55000.0,
+      "thermal_conductance_w_per_k": 30.0,
+      "base_internal_heat_gain_w": 0.0,
+      "door_open_conductance_bonus_w_per_k": 40.0
+    }
+  },
+  "appliances": [
+    {
+      "id": "R01-C01-A01",
+      "type": "air_conditioner",
+      "circuit_id": "R01-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_cooling_capacity_w": 3500.0,
+        "cop": 3.2,
+        "power_factor": 0.9,
+        "fan_power_w": 60.0,
+        "min_operating_voltage_v": 185.0,
+        "compressor_startup_surge_factor": 1.5,
+        "evaporator_thermal_mass_j_per_k": 2500.0
+      }
+    },
+    {
+      "id": "R01-C01-A02",
+      "type": "air_fryer",
+      "circuit_id": "R01-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1700.0,
+        "fan_power_w": 45.0,
+        "basket_thermal_mass_j_per_k": 1100.0
+      }
+    },
+    {
+      "id": "R01-C01-A03",
+      "type": "clothes_dryer",
+      "circuit_id": "R01-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 2400.0,
+        "motor_power_w": 250.0,
+        "exhaust_temp_limit_c": 75.0
+      }
+    },
+    {
+      "id": "R02-C01-A01",
+      "type": "dishwasher",
+      "circuit_id": "R02-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "pump_power_w": 120.0,
+        "wash_temp_c": 60.0
+      }
+    },
+    {
+      "id": "R02-C01-A02",
+      "type": "electric_fireplace",
+      "circuit_id": "R02-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "low_heat_w": 750.0,
+        "high_heat_w": 1500.0,
+        "flame_led_w": 18.0
+      }
+    },
+    {
+      "id": "R02-C01-A03",
+      "type": "electric_geyser",
+      "circuit_id": "R02-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "tank_volume_l": 25.0,
+        "inlet_water_temp_c": 18.0,
+        "standby_ua_w_per_k": 1.4,
+        "hysteresis_c": 4.0,
+        "safety_cutoff_c": 85.0
+      }
+    },
+    {
+      "id": "R03-C01-A01",
+      "type": "electric_iron",
+      "circuit_id": "R03-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1800.0,
+        "nominal_voltage_v": 230.0,
+        "soleplate_thermal_mass_j_per_k": 650.0
+      }
+    },
+    {
+      "id": "R03-C01-A02",
+      "type": "electric_kettle",
+      "circuit_id": "R03-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2200.0,
+        "nominal_voltage_v": 230.0,
+        "water_volume_l": 1.2,
+        "boil_temp_c": 100.0
+      }
+    },
+    {
+      "id": "R03-C01-A03",
+      "type": "electric_oven",
+      "circuit_id": "R03-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 3200.0,
+        "nominal_voltage_v": 230.0,
+        "cavity_thermal_mass_j_per_k": 12000.0,
+        "insulation_ua_w_per_k": 2.8
+      }
+    },
+    {
+      "id": "R04-C01-A01",
+      "type": "hair_dryer",
+      "circuit_id": "R04-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "fan_power_w": 120.0,
+        "nominal_voltage_v": 230.0,
+        "cutoff_temp_c": 135.0
+      }
+    },
+    {
+      "id": "R04-C01-A02",
+      "type": "heater",
+      "circuit_id": "R04-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "thermal_efficiency": 0.98,
+        "element_thermal_mass_j_per_k": 1200.0,
+        "element_heat_transfer_w_per_k": 25.0,
+        "max_element_temp_c": 120.0
+      }
+    },
+    {
+      "id": "R04-C01-A03",
+      "type": "induction_cooktop",
+      "circuit_id": "R04-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2100.0,
+        "inverter_efficiency": 0.88,
+        "power_factor": 0.96,
+        "pan_thermal_mass_j_per_k": 900.0
+      }
+    },
+    {
+      "id": "R05-C01-A01",
+      "type": "lighting",
+      "circuit_id": "R05-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 15.0,
+        "nominal_voltage_v": 230.0,
+        "power_factor": 0.95,
+        "load_type": "CONSTANT_POWER",
+        "heat_fraction": 0.85,
+        "max_illuminance_lux": 400.0
+      }
+    },
+    {
+      "id": "R05-C01-A02",
+      "type": "microwave_oven",
+      "circuit_id": "R05-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "input_power_w": 1450.0,
+        "rf_efficiency": 0.65,
+        "power_factor": 0.85,
+        "load_thermal_mass_j_per_k": 1500.0
+      }
+    },
+    {
+      "id": "R05-C01-A03",
+      "type": "pool_pump",
+      "circuit_id": "R05-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1500.0,
+        "max_flow_lpm": 220.0,
+        "power_factor": 0.82
+      }
+    },
+    {
+      "id": "R06-C01-A01",
+      "type": "refrigerator",
+      "circuit_id": "R06-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "initial_compartment_temp_c": 4.0,
+        "compartment_thermal_mass_j_per_k": 18000.0,
+        "insulation_conductance_w_per_k": 2.0,
+        "door_open_conductance_w_per_k": 35.0,
+        "compressor_power_w": 150.0,
+        "cop": 2.5,
+        "power_factor": 0.85,
+        "min_operating_voltage_v": 180.0
+      }
+    },
+    {
+      "id": "R06-C01-A02",
+      "type": "toaster_oven",
+      "circuit_id": "R06-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1200.0,
+        "nominal_voltage_v": 230.0,
+        "toast_duration_s": 120.0
+      }
+    },
+    {
+      "id": "R06-C01-A03",
+      "type": "vacuum_cleaner",
+      "circuit_id": "R06-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1400.0,
+        "power_factor": 0.92,
+        "max_motor_temp_c": 105.0
+      }
+    },
+    {
+      "id": "R07-C01-A01",
+      "type": "washing_machine",
+      "circuit_id": "R07-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "motor_wash_power_w": 280.0,
+        "motor_spin_power_w": 550.0,
+        "target_wash_temp_c": 40.0,
+        "max_spin_rpm": 1200.0
+      }
+    },
+    {
+      "id": "R07-C01-A02",
+      "type": "air_conditioner",
+      "circuit_id": "R07-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_cooling_capacity_w": 3500.0,
+        "cop": 3.2,
+        "power_factor": 0.9,
+        "fan_power_w": 60.0,
+        "min_operating_voltage_v": 185.0,
+        "compressor_startup_surge_factor": 1.5,
+        "evaporator_thermal_mass_j_per_k": 2500.0
+      }
+    },
+    {
+      "id": "R07-C01-A03",
+      "type": "air_fryer",
+      "circuit_id": "R07-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1700.0,
+        "fan_power_w": 45.0,
+        "basket_thermal_mass_j_per_k": 1100.0
+      }
+    },
+    {
+      "id": "R08-C01-A01",
+      "type": "clothes_dryer",
+      "circuit_id": "R08-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 2400.0,
+        "motor_power_w": 250.0,
+        "exhaust_temp_limit_c": 75.0
+      }
+    },
+    {
+      "id": "R08-C01-A02",
+      "type": "dishwasher",
+      "circuit_id": "R08-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "pump_power_w": 120.0,
+        "wash_temp_c": 60.0
+      }
+    },
+    {
+      "id": "R08-C01-A03",
+      "type": "electric_fireplace",
+      "circuit_id": "R08-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "low_heat_w": 750.0,
+        "high_heat_w": 1500.0,
+        "flame_led_w": 18.0
+      }
+    },
+    {
+      "id": "R09-C01-A01",
+      "type": "electric_geyser",
+      "circuit_id": "R09-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "tank_volume_l": 25.0,
+        "inlet_water_temp_c": 18.0,
+        "standby_ua_w_per_k": 1.4,
+        "hysteresis_c": 4.0,
+        "safety_cutoff_c": 85.0
+      }
+    },
+    {
+      "id": "R09-C01-A02",
+      "type": "electric_iron",
+      "circuit_id": "R09-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1800.0,
+        "nominal_voltage_v": 230.0,
+        "soleplate_thermal_mass_j_per_k": 650.0
+      }
+    },
+    {
+      "id": "R09-C01-A03",
+      "type": "electric_kettle",
+      "circuit_id": "R09-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2200.0,
+        "nominal_voltage_v": 230.0,
+        "water_volume_l": 1.2,
+        "boil_temp_c": 100.0
+      }
+    },
+    {
+      "id": "R10-C01-A01",
+      "type": "electric_oven",
+      "circuit_id": "R10-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 3200.0,
+        "nominal_voltage_v": 230.0,
+        "cavity_thermal_mass_j_per_k": 12000.0,
+        "insulation_ua_w_per_k": 2.8
+      }
+    },
+    {
+      "id": "R10-C01-A02",
+      "type": "hair_dryer",
+      "circuit_id": "R10-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "fan_power_w": 120.0,
+        "nominal_voltage_v": 230.0,
+        "cutoff_temp_c": 135.0
+      }
+    },
+    {
+      "id": "R10-C01-A03",
+      "type": "heater",
+      "circuit_id": "R10-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "thermal_efficiency": 0.98,
+        "element_thermal_mass_j_per_k": 1200.0,
+        "element_heat_transfer_w_per_k": 25.0,
+        "max_element_temp_c": 120.0
+      }
+    },
+    {
+      "id": "R11-C01-A01",
+      "type": "induction_cooktop",
+      "circuit_id": "R11-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2100.0,
+        "inverter_efficiency": 0.88,
+        "power_factor": 0.96,
+        "pan_thermal_mass_j_per_k": 900.0
+      }
+    },
+    {
+      "id": "R11-C01-A02",
+      "type": "lighting",
+      "circuit_id": "R11-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 15.0,
+        "nominal_voltage_v": 230.0,
+        "power_factor": 0.95,
+        "load_type": "CONSTANT_POWER",
+        "heat_fraction": 0.85,
+        "max_illuminance_lux": 400.0
+      }
+    },
+    {
+      "id": "R11-C01-A03",
+      "type": "microwave_oven",
+      "circuit_id": "R11-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "input_power_w": 1450.0,
+        "rf_efficiency": 0.65,
+        "power_factor": 0.85,
+        "load_thermal_mass_j_per_k": 1500.0
+      }
+    },
+    {
+      "id": "R12-C01-A01",
+      "type": "pool_pump",
+      "circuit_id": "R12-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1500.0,
+        "max_flow_lpm": 220.0,
+        "power_factor": 0.82
+      }
+    },
+    {
+      "id": "R12-C01-A02",
+      "type": "refrigerator",
+      "circuit_id": "R12-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "initial_compartment_temp_c": 4.0,
+        "compartment_thermal_mass_j_per_k": 18000.0,
+        "insulation_conductance_w_per_k": 2.0,
+        "door_open_conductance_w_per_k": 35.0,
+        "compressor_power_w": 150.0,
+        "cop": 2.5,
+        "power_factor": 0.85,
+        "min_operating_voltage_v": 180.0
+      }
+    },
+    {
+      "id": "R12-C01-A03",
+      "type": "toaster_oven",
+      "circuit_id": "R12-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1200.0,
+        "nominal_voltage_v": 230.0,
+        "toast_duration_s": 120.0
+      }
+    },
+    {
+      "id": "R13-C01-A01",
+      "type": "vacuum_cleaner",
+      "circuit_id": "R13-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1400.0,
+        "power_factor": 0.92,
+        "max_motor_temp_c": 105.0
+      }
+    },
+    {
+      "id": "R13-C01-A02",
+      "type": "washing_machine",
+      "circuit_id": "R13-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "motor_wash_power_w": 280.0,
+        "motor_spin_power_w": 550.0,
+        "target_wash_temp_c": 40.0,
+        "max_spin_rpm": 1200.0
+      }
+    },
+    {
+      "id": "R13-C01-A03",
+      "type": "air_conditioner",
+      "circuit_id": "R13-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_cooling_capacity_w": 3500.0,
+        "cop": 3.2,
+        "power_factor": 0.9,
+        "fan_power_w": 60.0,
+        "min_operating_voltage_v": 185.0,
+        "compressor_startup_surge_factor": 1.5,
+        "evaporator_thermal_mass_j_per_k": 2500.0
+      }
+    },
+    {
+      "id": "R14-C01-A01",
+      "type": "air_fryer",
+      "circuit_id": "R14-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1700.0,
+        "fan_power_w": 45.0,
+        "basket_thermal_mass_j_per_k": 1100.0
+      }
+    },
+    {
+      "id": "R14-C01-A02",
+      "type": "clothes_dryer",
+      "circuit_id": "R14-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 2400.0,
+        "motor_power_w": 250.0,
+        "exhaust_temp_limit_c": 75.0
+      }
+    },
+    {
+      "id": "R14-C01-A03",
+      "type": "dishwasher",
+      "circuit_id": "R14-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "pump_power_w": 120.0,
+        "wash_temp_c": 60.0
+      }
+    },
+    {
+      "id": "R15-C01-A01",
+      "type": "electric_fireplace",
+      "circuit_id": "R15-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "low_heat_w": 750.0,
+        "high_heat_w": 1500.0,
+        "flame_led_w": 18.0
+      }
+    },
+    {
+      "id": "R15-C01-A02",
+      "type": "electric_geyser",
+      "circuit_id": "R15-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "tank_volume_l": 25.0,
+        "inlet_water_temp_c": 18.0,
+        "standby_ua_w_per_k": 1.4,
+        "hysteresis_c": 4.0,
+        "safety_cutoff_c": 85.0
+      }
+    },
+    {
+      "id": "R15-C01-A03",
+      "type": "electric_iron",
+      "circuit_id": "R15-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1800.0,
+        "nominal_voltage_v": 230.0,
+        "soleplate_thermal_mass_j_per_k": 650.0
+      }
+    },
+    {
+      "id": "R16-C01-A01",
+      "type": "electric_kettle",
+      "circuit_id": "R16-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2200.0,
+        "nominal_voltage_v": 230.0,
+        "water_volume_l": 1.2,
+        "boil_temp_c": 100.0
+      }
+    },
+    {
+      "id": "R16-C01-A02",
+      "type": "electric_oven",
+      "circuit_id": "R16-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 3200.0,
+        "nominal_voltage_v": 230.0,
+        "cavity_thermal_mass_j_per_k": 12000.0,
+        "insulation_ua_w_per_k": 2.8
+      }
+    },
+    {
+      "id": "R16-C01-A03",
+      "type": "hair_dryer",
+      "circuit_id": "R16-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "fan_power_w": 120.0,
+        "nominal_voltage_v": 230.0,
+        "cutoff_temp_c": 135.0
+      }
+    },
+    {
+      "id": "R17-C01-A01",
+      "type": "heater",
+      "circuit_id": "R17-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "thermal_efficiency": 0.98,
+        "element_thermal_mass_j_per_k": 1200.0,
+        "element_heat_transfer_w_per_k": 25.0,
+        "max_element_temp_c": 120.0
+      }
+    },
+    {
+      "id": "R17-C01-A02",
+      "type": "induction_cooktop",
+      "circuit_id": "R17-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2100.0,
+        "inverter_efficiency": 0.88,
+        "power_factor": 0.96,
+        "pan_thermal_mass_j_per_k": 900.0
+      }
+    },
+    {
+      "id": "R17-C01-A03",
+      "type": "lighting",
+      "circuit_id": "R17-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 15.0,
+        "nominal_voltage_v": 230.0,
+        "power_factor": 0.95,
+        "load_type": "CONSTANT_POWER",
+        "heat_fraction": 0.85,
+        "max_illuminance_lux": 400.0
+      }
+    },
+    {
+      "id": "R18-C01-A01",
+      "type": "microwave_oven",
+      "circuit_id": "R18-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "input_power_w": 1450.0,
+        "rf_efficiency": 0.65,
+        "power_factor": 0.85,
+        "load_thermal_mass_j_per_k": 1500.0
+      }
+    },
+    {
+      "id": "R18-C01-A02",
+      "type": "pool_pump",
+      "circuit_id": "R18-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1500.0,
+        "max_flow_lpm": 220.0,
+        "power_factor": 0.82
+      }
+    },
+    {
+      "id": "R18-C01-A03",
+      "type": "refrigerator",
+      "circuit_id": "R18-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "initial_compartment_temp_c": 4.0,
+        "compartment_thermal_mass_j_per_k": 18000.0,
+        "insulation_conductance_w_per_k": 2.0,
+        "door_open_conductance_w_per_k": 35.0,
+        "compressor_power_w": 150.0,
+        "cop": 2.5,
+        "power_factor": 0.85,
+        "min_operating_voltage_v": 180.0
+      }
+    },
+    {
+      "id": "R19-C01-A01",
+      "type": "toaster_oven",
+      "circuit_id": "R19-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1200.0,
+        "nominal_voltage_v": 230.0,
+        "toast_duration_s": 120.0
+      }
+    },
+    {
+      "id": "R19-C01-A02",
+      "type": "vacuum_cleaner",
+      "circuit_id": "R19-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1400.0,
+        "power_factor": 0.92,
+        "max_motor_temp_c": 105.0
+      }
+    },
+    {
+      "id": "R19-C01-A03",
+      "type": "washing_machine",
+      "circuit_id": "R19-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "motor_wash_power_w": 280.0,
+        "motor_spin_power_w": 550.0,
+        "target_wash_temp_c": 40.0,
+        "max_spin_rpm": 1200.0
+      }
+    },
+    {
+      "id": "R20-C01-A01",
+      "type": "air_conditioner",
+      "circuit_id": "R20-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_cooling_capacity_w": 3500.0,
+        "cop": 3.2,
+        "power_factor": 0.9,
+        "fan_power_w": 60.0,
+        "min_operating_voltage_v": 185.0,
+        "compressor_startup_surge_factor": 1.5,
+        "evaporator_thermal_mass_j_per_k": 2500.0
+      }
+    },
+    {
+      "id": "R20-C01-A02",
+      "type": "air_fryer",
+      "circuit_id": "R20-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1700.0,
+        "fan_power_w": 45.0,
+        "basket_thermal_mass_j_per_k": 1100.0
+      }
+    },
+    {
+      "id": "R20-C01-A03",
+      "type": "clothes_dryer",
+      "circuit_id": "R20-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 2400.0,
+        "motor_power_w": 250.0,
+        "exhaust_temp_limit_c": 75.0
+      }
+    },
+    {
+      "id": "R21-C01-A01",
+      "type": "dishwasher",
+      "circuit_id": "R21-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "pump_power_w": 120.0,
+        "wash_temp_c": 60.0
+      }
+    },
+    {
+      "id": "R21-C01-A02",
+      "type": "electric_fireplace",
+      "circuit_id": "R21-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "low_heat_w": 750.0,
+        "high_heat_w": 1500.0,
+        "flame_led_w": 18.0
+      }
+    },
+    {
+      "id": "R21-C01-A03",
+      "type": "electric_geyser",
+      "circuit_id": "R21-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "tank_volume_l": 25.0,
+        "inlet_water_temp_c": 18.0,
+        "standby_ua_w_per_k": 1.4,
+        "hysteresis_c": 4.0,
+        "safety_cutoff_c": 85.0
+      }
+    },
+    {
+      "id": "R22-C01-A01",
+      "type": "electric_iron",
+      "circuit_id": "R22-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1800.0,
+        "nominal_voltage_v": 230.0,
+        "soleplate_thermal_mass_j_per_k": 650.0
+      }
+    },
+    {
+      "id": "R22-C01-A02",
+      "type": "electric_kettle",
+      "circuit_id": "R22-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2200.0,
+        "nominal_voltage_v": 230.0,
+        "water_volume_l": 1.2,
+        "boil_temp_c": 100.0
+      }
+    },
+    {
+      "id": "R22-C01-A03",
+      "type": "electric_oven",
+      "circuit_id": "R22-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 3200.0,
+        "nominal_voltage_v": 230.0,
+        "cavity_thermal_mass_j_per_k": 12000.0,
+        "insulation_ua_w_per_k": 2.8
+      }
+    },
+    {
+      "id": "R23-C01-A01",
+      "type": "hair_dryer",
+      "circuit_id": "R23-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "heater_power_w": 1800.0,
+        "fan_power_w": 120.0,
+        "nominal_voltage_v": 230.0,
+        "cutoff_temp_c": 135.0
+      }
+    },
+    {
+      "id": "R23-C01-A02",
+      "type": "heater",
+      "circuit_id": "R23-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2000.0,
+        "nominal_voltage_v": 230.0,
+        "thermal_efficiency": 0.98,
+        "element_thermal_mass_j_per_k": 1200.0,
+        "element_heat_transfer_w_per_k": 25.0,
+        "max_element_temp_c": 120.0
+      }
+    },
+    {
+      "id": "R23-C01-A03",
+      "type": "induction_cooktop",
+      "circuit_id": "R23-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 2100.0,
+        "inverter_efficiency": 0.88,
+        "power_factor": 0.96,
+        "pan_thermal_mass_j_per_k": 900.0
+      }
+    },
+    {
+      "id": "R24-C01-A01",
+      "type": "lighting",
+      "circuit_id": "R24-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 15.0,
+        "nominal_voltage_v": 230.0,
+        "power_factor": 0.95,
+        "load_type": "CONSTANT_POWER",
+        "heat_fraction": 0.85,
+        "max_illuminance_lux": 400.0
+      }
+    },
+    {
+      "id": "R24-C01-A02",
+      "type": "microwave_oven",
+      "circuit_id": "R24-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "input_power_w": 1450.0,
+        "rf_efficiency": 0.65,
+        "power_factor": 0.85,
+        "load_thermal_mass_j_per_k": 1500.0
+      }
+    },
+    {
+      "id": "R24-C01-A03",
+      "type": "pool_pump",
+      "circuit_id": "R24-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1500.0,
+        "max_flow_lpm": 220.0,
+        "power_factor": 0.82
+      }
+    },
+    {
+      "id": "R25-C01-A01",
+      "type": "refrigerator",
+      "circuit_id": "R25-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "initial_compartment_temp_c": 4.0,
+        "compartment_thermal_mass_j_per_k": 18000.0,
+        "insulation_conductance_w_per_k": 2.0,
+        "door_open_conductance_w_per_k": 35.0,
+        "compressor_power_w": 150.0,
+        "cop": 2.5,
+        "power_factor": 0.85,
+        "min_operating_voltage_v": 180.0
+      }
+    },
+    {
+      "id": "R25-C01-A02",
+      "type": "toaster_oven",
+      "circuit_id": "R25-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1200.0,
+        "nominal_voltage_v": 230.0,
+        "toast_duration_s": 120.0
+      }
+    },
+    {
+      "id": "R25-C01-A03",
+      "type": "vacuum_cleaner",
+      "circuit_id": "R25-C01",
+      "phase_config": "SINGLE_PHASE",
+      "params": {
+        "rated_power_w": 1400.0,
+        "power_factor": 0.92,
+        "max_motor_temp_c": 105.0
+      }
+    }
+  ],
+  "sensors": [],
+  "actuators": [],
+  "mqtt": {
+  "enabled": true,
+  "broker_host": "10.207.93.1",
+  "broker_port": 1883,
+  "client_id": "veyra-forge-backend",
+  "qos_telemetry": 0,
+  "qos_control": 1,
+  "reconnect_backoff_s": 2.0,
+  "max_queue_size": 10000,
+  "reject_retained_commands": true,
+  "username_env": "HIVEMQ_USER",
+  "password_env": "HIVEMQ_PASS"
+  },
+  "persistence": {
+    "archive_dir": "archives",
+    "checkpoint_dir": "checkpoints",
+    "journal_dir": "journals",
+    "checkpoint_interval_ticks": 600,
+    "max_retained_checkpoints": 5,
+    "checkpoint_on_shutdown": true,
+    "journal_max_bytes": 52428800,
+    "record_full_telemetry_stream": false
+  },
+  "terminal": {
+    "default_mode": "human",
+    "endpoint": "stdio",
+    "command_timeout_s": 5.0,
+    "watch_events_default": false
+  },
+  "logging": {
+    "level": "INFO",
+    "log_dir": "logs",
+    "max_file_bytes": 10485760,
+    "backup_count": 5,
+    "format": "json"
+  }
+}
