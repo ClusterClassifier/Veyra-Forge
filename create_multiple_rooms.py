@@ -1,18 +1,18 @@
 """Generate a non-destructive n-room (default 100) stress-test config and optionally start appliances in series.
 
-Fixes the 100-room single-phase voltage-collapse error by sizing the supply transformer,
+Fixes the multiple-room single-phase voltage-collapse error by sizing the supply transformer,
 feeder impedance, MCB rating, solver damping, and tick duration for a 100-room building,
 and provides a --serial-start mode to energize appliances one-by-one against the live API.
 
 Usage (from your Veyra-Forge root folder, with venv activated):
     1) Generate & verify the 100-room config:
-       python generate_100_rooms.py --verify
+       python create_multiple_rooms.py --verify
 
     2) Launch backend with that config:
-       python api_server.py --host 127.0.0.1 --port 8000 --sim-config config/stress_100_rooms.json
+       python api_server.py --host 127.0.0.1 --port 8000 --sim-config config/stress_rooms.json
 
     3) Start all appliances cleanly in series (room-by-room / appliance-by-appliance):
-       python generate_100_rooms.py --serial-start --delay 0.15
+       python create_multiple_rooms.py --serial-start --delay 0.15
 """
 
 from __future__ import annotations
@@ -299,7 +299,7 @@ def main() -> int:
     parser.add_argument("--appliances-per-room", type=int, default=3, help="Appliances per room (default: 3)")
     parser.add_argument("--tick-ms", type=int, default=500, help="Tick duration in ms (default: 500 for smooth 100-room runs)")
     parser.add_argument("--mcb-rating", type=float, default=63.0, help="Per-circuit MCB rating in amps (default: 63)")
-    parser.add_argument("--output", type=Path, default=Path("config/stress_100_rooms.json"))
+    parser.add_argument("--output", type=Path, default=Path("config/stress_rooms.json"))
     parser.add_argument("--verify", action="store_true", help="Build the world in memory to verify validity")
     parser.add_argument("--serial-start", action="store_true", help="Connect to live API and start appliances one-by-one in series")
     parser.add_argument("--url", default="http://127.0.0.1:8000", help="Backend URL for --serial-start")
