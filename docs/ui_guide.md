@@ -44,8 +44,6 @@ The Veyra Forge frontend (`frontend/`) is a React + TypeScript + Vite single-pag
 
 ## 4. Additional UI Screenshots
 
-Place your captured screenshots inside `images/` using the exact filenames listed in [images/README.md](../images/README.md). Optional UI views supported in the gallery:
-
 - `images/appliances.png` — Appliances & plugin control view
 - `images/faults.png` — Fault injection & active alerts panel
 - `images/terminal.png` — Built-in Web Terminal / Diagnostics view
