@@ -121,7 +121,6 @@ MQTT_PASSWORD=your_secure_password
 
 ### 4. Run the Platform
 
-- **Windows (one-click)**: Double-click [run.bat](run.bat) (launches backend + frontend; use [stop.bat](stop.bat) to shut down and [open_terminal.bat](open_terminal.bat) for the CLI).
 - **Cross-platform dev mode**:
   ```bash
   python scripts/check_environment.py
