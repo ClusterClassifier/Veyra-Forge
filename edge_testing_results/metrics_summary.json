@@ -1,0 +1,160 @@
+{
+  "passed": 20,
+  "total": 20,
+  "fleet_rooms": 36,
+  "fleet_appliances": 108,
+  "metrics": {
+    "fleet_scale_rooms": 36,
+    "fleet_scale_appliances": 108,
+    "edge_case_coverage_pct": 100.0,
+    "deterministic_replay_success_pct": 100.0,
+    "electrical_calculation_error_pct": 0.0,
+    "fault_detection_latency_ticks": 1,
+    "command_processing_latency_ms": 163.82,
+    "state_recovery_accuracy_pct": 100.0,
+    "sensor_measurement_error": 0.0046,
+    "simulation_throughput_ticks_per_sec": 6.8
+  },
+  "cases": [
+    {
+      "test_id": "TC-01",
+      "title": "Zero-load 36-circuit bus",
+      "passed": true,
+      "actual_result": "All 36 unloaded circuits stayed energized at 230.00 V across 20 ticks with 0.0000 A and 0.0000 W.",
+      "report_file": "TC-01_zero_load_circuit.md"
+    },
+    {
+      "test_id": "TC-02",
+      "title": "Extreme circuit overload (>400% MCB rating)",
+      "passed": true,
+      "actual_result": "Extreme overload reached 41.48 A (414.8% rating); MCB tripped (THERMAL_OVERLOAD) at tick 2.",
+      "report_file": "TC-02_max_circuit_loading.md"
+    },
+    {
+      "test_id": "TC-03",
+      "title": "Extreme 3-phase imbalance (108 appliances)",
+      "passed": true,
+      "actual_result": "108-appliance 3-phase fleet: L1=46.9 A, L2=140.2 A, L3=461.8 A (imbalance 113.52%).",
+      "report_file": "TC-03_single_phase_imbalance.md"
+    },
+    {
+      "test_id": "TC-04",
+      "title": "Complete phase loss under 108-appliance load",
+      "passed": true,
+      "actual_result": "L2 dropped to 0 V / 0 A in 1 tick (all 36 L2 appliances off; all 72 L1/L3 appliances stayed live).",
+      "report_file": "TC-04_complete_phase_loss.md"
+    },
+    {
+      "test_id": "TC-05",
+      "title": "Extreme voltage drop (6.0 ohm cable)",
+      "passed": true,
+      "actual_result": "Severe 66.29 V drop (230.00 V -> 163.71 V at 10.83 A; analytical error 0.0000%).",
+      "report_file": "TC-05_extreme_voltage_drop.md"
+    },
+    {
+      "test_id": "TC-06",
+      "title": "Extreme 2.8x motor startup surge",
+      "passed": true,
+      "actual_result": "2.8x surge motor started cleanly: peak=5.61 A, steady-state=5.61 A over 0 elevated ticks.",
+      "report_file": "TC-06_appliance_startup_surge.md"
+    },
+    {
+      "test_id": "TC-07",
+      "title": "Simultaneous startup of 108 appliances",
+      "passed": true,
+      "actual_result": "All 108 simultaneous startup commands applied cleanly; combined building load=160.33 kW.",
+      "report_file": "TC-07_simultaneous_startup.md"
+    },
+    {
+      "test_id": "TC-08",
+      "title": "Appliance parameter boundary & extreme invalid inputs",
+      "passed": true,
+      "actual_result": "Boundary value 50.0 W accepted; all 3 extreme invalid values (-500.0, 0.0, 1.0 W) rejected cleanly.",
+      "report_file": "TC-08_boundary_conditions.md"
+    },
+    {
+      "test_id": "TC-09",
+      "title": "Live cascade disconnection in 108-appliance fleet",
+      "passed": true,
+      "actual_result": "Removed R01-C01-A01 live from 108-appliance fleet (108->107); load dropped 1952.9 W with valid registry integrity.",
+      "report_file": "TC-09_appliance_disconnection.md"
+    },
+    {
+      "test_id": "TC-10",
+      "title": "Rapid 20-command conflicting burst",
+      "passed": true,
+      "actual_result": "20 rapid conflicting commands processed deterministically; final target matched last command (1.0).",
+      "report_file": "TC-10_conflicting_commands.md"
+    },
+    {
+      "test_id": "TC-11",
+      "title": "Extreme sensor saturation (+/-10,000)",
+      "passed": true,
+      "actual_result": "Extreme out-of-range inputs (-10000.0, +10000.0) clipped cleanly to (0.0, 100.0).",
+      "report_file": "TC-11_sensor_saturation.md"
+    },
+    {
+      "test_id": "TC-12",
+      "title": "High-sample sensor noise & bias calibration (N=1,000)",
+      "passed": true,
+      "actual_result": "Over 1000 samples: mean error=1.4954 (bias 1.5), std dev=0.2549 (noise 0.25).",
+      "report_file": "TC-12_sensor_noise_calibration.md"
+    },
+    {
+      "test_id": "TC-13",
+      "title": "Sensor sampling-rate mismatch across 108-appliance fleet",
+      "passed": true,
+      "actual_result": "Across 368 fleet sensors: fast sampled 30/30 ticks; slow (interval 10) sampled 3 times with zero duplicates.",
+      "report_file": "TC-13_sensor_sampling_mismatch.md"
+    },
+    {
+      "test_id": "TC-14",
+      "title": "Extreme out-of-range actuator commands (+/-1e6)",
+      "passed": true,
+      "actual_result": "All 4 extreme out-of-range values ((-1000000.0, -5.0, 99.0, 1000000.0)) rejected; actuator remained at 1.0.",
+      "report_file": "TC-14_actuator_out_of_range.md"
+    },
+    {
+      "test_id": "TC-15",
+      "title": "5 simultaneous sensor faults in 108-appliance fleet",
+      "passed": true,
+      "actual_result": "5 simultaneous sensor faults froze at 777.0 while remaining 363 sensors and 108-appliance load ran normally.",
+      "report_file": "TC-15_sensor_failure_during_op.md"
+    },
+    {
+      "test_id": "TC-16",
+      "title": "Deterministic replay of 108-appliance fleet",
+      "passed": true,
+      "actual_result": "3/3 independent 20-tick runs of the 108-appliance fleet produced identical SHA-256 hash (cfe27932bb14ba1e...).",
+      "report_file": "TC-16_deterministic_replay.md"
+    },
+    {
+      "test_id": "TC-17",
+      "title": "Pause & resume mid-ramp under active voltage sag",
+      "passed": true,
+      "actual_result": "Paused cleanly mid-ramp under active voltage sag at tick 6 (0.25) and resumed to 1.00.",
+      "report_file": "TC-17_pause_resume_transition.md"
+    },
+    {
+      "test_id": "TC-18",
+      "title": "Live command injection during threaded 108-appliance run",
+      "passed": true,
+      "actual_result": "Mid-run command in 108-appliance threaded run acknowledged in 163.82 ms and applied at tick 4.",
+      "report_file": "TC-18_command_during_execution.md"
+    },
+    {
+      "test_id": "TC-19",
+      "title": "Save & restore 108-appliance fleet with multi-fault .fhr archive",
+      "passed": true,
+      "actual_result": "All 6/6 fields (108 appliances, 36 rooms, 2 active faults) restored identically (100.0%).",
+      "report_file": "TC-19_save_restore_complex.md"
+    },
+    {
+      "test_id": "TC-20",
+      "title": "Solver crash isolation in threaded 108-appliance run",
+      "passed": true,
+      "actual_result": "Subsystem crash in 108-appliance run detected in 82.8 ms; engine safely entered ERROR state.",
+      "report_file": "TC-20_worker_subsystem_failure.md"
+    }
+  ]
+}
