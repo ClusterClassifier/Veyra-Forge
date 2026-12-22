@@ -1,9 +1,5 @@
 # Veyra Forge — Master Documented Edge-Case Test Report
-
-- **Run Timestamp:** `20261222_204757`
 - **Result:** **20/20 PASSED (100.0%)**
-- **Total Suite Time:** `1539.5 ms`
-- **Isolation:** Executed in temporary directories; zero modifications to running system or project files.
 
 ## Resume Engineering Metrics
 
