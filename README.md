@@ -31,7 +31,7 @@ Veyra Forge is a modular, tick-deterministic smart-building and micro-grid elect
 | [Faults & Plugins Reference](docs/faults_plugins.md) | Fault domains, breaker protection behavior, 19 appliance plugins, 7 hardware sensors, and custom plugin authoring |
 | [Future Work](docs/future_work.md) | Planned enhancements, roadmap, and research directions |
 | [Plugin Overview](README_PLUGINS.md) | Quick reference for bundled appliance and hardware sensor modules |
-| [Test Suite Master Report](test_results/MASTER_TEST_REPORT.md) | Detailed 20-case verification report and 8 engineering metrics |
+| [Test Suite Master Report](edge_testing_results/MASTER_TEST_REPORT.md) | Detailed 20-case verification report and 8 engineering metrics |
 
 ---
 
@@ -47,7 +47,7 @@ Explore the core directories and entry points directly:
 | [config/](config/) | Runtime configuration files ([api.json](config/api.json), [frontend.json](config/frontend.json), [stress_100_rooms.json](config/stress_100_rooms.json)) |
 | [scripts/](scripts/) | Environment check, dev launcher, backend launcher, and frontend build helpers |
 | [docs/](docs/) | Technical guides and architecture documentation |
-| [test_results/](test_results/) | Full 20-case edge test reports (`TC-01`–`TC-20`) and [metrics_summary.json](test_results/metrics_summary.json) |
+| [edge_testing_results/](edge_testing_results/) | Full 20-case edge test reports (`TC-01`–`TC-20`) and [metrics_summary.json](edge_testing_results/metrics_summary.json) |
 | [tests_plugins/](tests_plugins/) | Plugin and hardware sensor test suite ([test_plugins_and_sensors.py](tests_plugins/test_plugins_and_sensors.py)) |
 | [images/](images/) | Software screenshots and [screenshot naming guide](images/README.md) |
 | [api_server.py](api_server.py) | Standalone FastAPI + Uvicorn server entry point |
@@ -221,30 +221,30 @@ python run_documented_edge_tests.py
 
 ### 20-Case Edge-Test Summary
 
-Full per-case methodology, assertions, and telemetry tables live in [test_results/](test_results/) and the [Master Test Report](test_results/MASTER_TEST_REPORT.md).
+Full per-case methodology, assertions, and telemetry tables live in [edge_testing_results/](edge_testing_results/) and the [Master Test Report](edge_testing_results/master_report.md).
 
 | ID | Category | Test Case | Status | Detailed Report |
 | :--- | :--- | :--- | :---: | :--- |
-| `TC-01` | Electrical | Zero-load circuit baseline | PASS | [View Report](test_results/TC-01_zero_load_circuit.md) |
-| `TC-02` | Electrical | Maximum circuit loading & thermal trip | PASS | [View Report](test_results/TC-02_max_circuit_loading.md) |
-| `TC-03` | Electrical | Single-phase imbalance handling | PASS | [View Report](test_results/TC-03_single_phase_imbalance.md) |
-| `TC-04` | Electrical | Complete phase loss detection | PASS | [View Report](test_results/TC-04_complete_phase_loss.md) |
-| `TC-05` | Electrical | Extreme voltage drop calculation | PASS | [View Report](test_results/TC-05_extreme_voltage_drop.md) |
-| `TC-06` | Appliances | Appliance startup surge current | PASS | [View Report](test_results/TC-06_appliance_startup_surge.md) |
-| `TC-07` | Appliances | Simultaneous multi-appliance startup | PASS | [View Report](test_results/TC-07_simultaneous_startup.md) |
-| `TC-08` | Appliances | Thermal & operating boundary conditions | PASS | [View Report](test_results/TC-08_boundary_conditions.md) |
-| `TC-09` | Appliances | Appliance disconnection & controlled restart | PASS | [View Report](test_results/TC-09_appliance_disconnection.md) |
-| `TC-10` | Appliances | Conflicting concurrent commands | PASS | [View Report](test_results/TC-10_conflicting_commands.md) |
-| `TC-11` | Sensors/Actuators | Sensor upper/lower saturation clamping | PASS | [View Report](test_results/TC-11_sensor_saturation.md) |
-| `TC-12` | Sensors/Actuators | Sensor Gaussian noise & calibration bias | PASS | [View Report](test_results/TC-12_sensor_noise_calibration.md) |
-| `TC-13` | Sensors/Actuators | Sensor sampling-rate mismatch | PASS | [View Report](test_results/TC-13_sensor_sampling_mismatch.md) |
-| `TC-14` | Sensors/Actuators | Actuator out-of-range command rejection | PASS | [View Report](test_results/TC-14_actuator_out_of_range.md) |
-| `TC-15` | Sensors/Actuators | Sensor failure during active operation | PASS | [View Report](test_results/TC-15_sensor_failure_during_op.md) |
-| `TC-16` | Engine/Recovery | Deterministic replay (SHA-256 verification) | PASS | [View Report](test_results/TC-16_deterministic_replay.md) |
-| `TC-17` | Engine/Recovery | Pause / resume state continuity | PASS | [View Report](test_results/TC-17_pause_resume_transition.md) |
-| `TC-18` | Engine/Recovery | Command injection during live execution | PASS | [View Report](test_results/TC-18_command_during_execution.md) |
-| `TC-19` | Engine/Recovery | Save & restore complex state (`.fhr`) | PASS | [View Report](test_results/TC-19_save_restore_complex.md) |
-| `TC-20` | Engine/Recovery | Worker subsystem failure isolation | PASS | [View Report](test_results/TC-20_worker_subsystem_failure.md) |
+| `TC-01` | Electrical | Zero-load circuit baseline | PASS | [View Report](edge_testing_results/TC-01_zero_load_circuit.md) |
+| `TC-02` | Electrical | Maximum circuit loading & thermal trip | PASS | [View Report](edge_testing_results/TC-02_max_circuit_loading.md) |
+| `TC-03` | Electrical | Single-phase imbalance handling | PASS | [View Report](edge_testing_results/TC-03_single_phase_imbalance.md) |
+| `TC-04` | Electrical | Complete phase loss detection | PASS | [View Report](edge_testing_results/TC-04_complete_phase_loss.md) |
+| `TC-05` | Electrical | Extreme voltage drop calculation | PASS | [View Report](edge_testing_results/TC-05_extreme_voltage_drop.md) |
+| `TC-06` | Appliances | Appliance startup surge current | PASS | [View Report](edge_testing_results/TC-06_appliance_startup_surge.md) |
+| `TC-07` | Appliances | Simultaneous multi-appliance startup | PASS | [View Report](edge_testing_results/TC-07_simultaneous_startup.md) |
+| `TC-08` | Appliances | Thermal & operating boundary conditions | PASS | [View Report](edge_testing_results/TC-08_boundary_conditions.md) |
+| `TC-09` | Appliances | Appliance disconnection & controlled restart | PASS | [View Report](edge_testing_results/TC-09_appliance_disconnection.md) |
+| `TC-10` | Appliances | Conflicting concurrent commands | PASS | [View Report](edge_testing_results/TC-10_conflicting_commands.md) |
+| `TC-11` | Sensors/Actuators | Sensor upper/lower saturation clamping | PASS | [View Report](edge_testing_results/TC-11_sensor_saturation.md) |
+| `TC-12` | Sensors/Actuators | Sensor Gaussian noise & calibration bias | PASS | [View Report](edge_testing_results/TC-12_sensor_noise_calibration.md) |
+| `TC-13` | Sensors/Actuators | Sensor sampling-rate mismatch | PASS | [View Report](edge_testing_results/TC-13_sensor_sampling_mismatch.md) |
+| `TC-14` | Sensors/Actuators | Actuator out-of-range command rejection | PASS | [View Report](edge_testing_results/TC-14_actuator_out_of_range.md) |
+| `TC-15` | Sensors/Actuators | Sensor failure during active operation | PASS | [View Report](edge_testing_results/TC-15_sensor_failure_during_op.md) |
+| `TC-16` | Engine/Recovery | Deterministic replay (SHA-256 verification) | PASS | [View Report](edge_testing_results/TC-16_deterministic_replay.md) |
+| `TC-17` | Engine/Recovery | Pause / resume state continuity | PASS | [View Report](edge_testing_results/TC-17_pause_resume_transition.md) |
+| `TC-18` | Engine/Recovery | Command injection during live execution | PASS | [View Report](edge_testing_results/TC-18_command_during_execution.md) |
+| `TC-19` | Engine/Recovery | Save & restore complex state (`.fhr`) | PASS | [View Report](edge_testing_results/TC-19_save_restore_complex.md) |
+| `TC-20` | Engine/Recovery | Worker subsystem failure isolation | PASS | [View Report](edge_testing_results/TC-20_worker_subsystem_failure.md) |
 
 ---
 
