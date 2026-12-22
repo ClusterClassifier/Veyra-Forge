@@ -1,4 +1,4 @@
-"""Generate a non-destructive 100-room stress-test config and optionally start appliances in series.
+"""Generate a non-destructive n-room (default 100) stress-test config and optionally start appliances in series.
 
 Fixes the 100-room single-phase voltage-collapse error by sizing the supply transformer,
 feeder impedance, MCB rating, solver damping, and tick duration for a 100-room building,
