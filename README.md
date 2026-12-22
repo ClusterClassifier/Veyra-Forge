@@ -85,7 +85,7 @@ For the full engine internals and physics equations, see [How It Works](docs/wor
 ### 1. Clone & Set Up Python Environment
 
 ```bash
-git clone https://github.com/<your-username>/veyra-forge.git
+git clone https://github.com/ClusterClassifier/veyra-forge.git
 cd veyra-forge
 
 python -m venv .venv
