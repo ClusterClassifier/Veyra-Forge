@@ -26,6 +26,3 @@
 13. `pool_pump`
 14. `electric_fireplace`
 15. `air_fryer`
-
-## Installation
-Extract this zip into the **parent folder** containing your existing `veyra_forge/` directory (e.g., `Veyra-Forge\`). It only adds new folders under `veyra_forge\appliances\` and `veyra_forge\sensors\hardware\` and does not overwrite any existing backend files.
